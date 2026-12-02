@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff5f5;
+  color: #64263c;
+}
+header {
+  background: #762b48;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+header h1 {
+  font-size: 42px;
+  letter-spacing: 7px;
+  margin: 0;
+}
+header p { color: #ffe3e8; }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  background: #f4dce2;
+}
+nav button, .action {
+  border: 0;
+  border-radius: 20px;
+  padding: 11px 15px;
+  background: #762b48;
+  color: white;
+  cursor: pointer;
+}
+main {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 23px;
+  margin-bottom: 17px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #762b4815;
+}
+h2 { color: #762b48; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #e4b9c7;
+  border-radius: 10px;
+  font: inherit;
+}
+textarea { min-height: 100px; }
+.page { display: none; }
+.page.active { display: block; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #986477;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LOVE ❤️</h1>
+  <p>Nosso cantinho de amor</p>
+</header>
+
+<nav>
+  <button onclick="showPage('inicio')">Início</button>
+  <button onclick="showPage('conexao')">Conexão</button>
+  <button onclick="showPage('memorias')">Memórias</button>
+  <button onclick="showPage('agenda')">Agenda</button>
+  <button onclick="showPage('cartas')">Cartinhas</button>
+</nav>
+
+<main>
+  <section id="inicio" class="page active">
+    <div class="card">
+      <h2>Bem-vindos ao LOVE 💗</h2>
+      <p>Um espaço especial para guardar momentos, conversar e criar lembranças.</p>
+      <p>Feito com carinho para celebrar o amor!</p>
+    </div>
+    <div class="card">
+      <h2>Nosso cantinho ✨</h2>
+      <p>Uma história bonita é construída com pequenos momentos.</p>
+    </div>
+  </section>
+
+  <section id="conexao" class="page">
+    <div class="card">
+      <h2>Vamos nos conhecer melhor? 💞</h2>
+      <p>Qual momento juntos você gostaria de repetir?</p>
+      <textarea placeholder="Escreva sua resposta..."></textarea>
+      <p>O que faz você se sentir especial?</p>
+      <textarea placeholder="Escreva sua resposta..."></textarea>
+    </div>
+  </section>
+
+  <section id="memorias" class="page">
+    <div class="card">
+      <h2>Nossas memórias 📸</h2>
+      <p>Escreva uma lembrança especial:</p>
+      <textarea id="memory" placeholder="Nossa lembrança..."></textarea>
+      <button class="action" onclick="saveText('memory','savedMemory')">Guardar lembrança</button>
+      <p id="savedMemory"></p>
+    </div>
+  </section>
+
+  <section id="agenda" class="page">
+    <div class="card">
+      <h2>Nossa agenda 🗓️</h2>
+      <input type="date" id="date">
+      <input type="text" id="event" placeholder="O que vamos fazer?">
+      <button class="action" onclick="saveEvent()">Guardar data</button>
+      <p id="savedEvent"></p>
+    </div>
+  </section>
+
+  <section id="cartas" class="page">
+    <div class="card">
+      <h2>Cartinhas de amor 💌</h2>
+      <textarea id="letter" placeholder="Escreva uma cartinha..."></textarea>
+      <button class="action" onclick="saveText('letter','savedLetter')">Guardar cartinha</button>
+      <p id="savedLetter"></p>
+    </div>
+  </section>
+</main>
+
+<footer>LOVE ❤️ Feito com carinho</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function saveText(inputId, outputId) {
+  const value = document.getElementById(inputId).value.trim();
+  document.getElementById(outputId).textContent =
+    value ? 'Guardado nesta demonstração: ' + value : 'Escreva algo primeiro!';
+}
+function saveEvent() {
+  const date = document.getElementById('date').value;
+  const event = document.getElementById('event').value.trim();
+  document.getElementById('savedEvent').textContent =
+    date && event ? 'Data: ' + date + ' — ' + event : 'Preencha a data e o evento!';
+}
+</script>
+</body>
+</html>
